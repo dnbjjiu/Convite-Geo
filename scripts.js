@@ -9,10 +9,11 @@ const CONFIG = {
   comidas: [['🍔','Hambúrguer'],['🍣','Sushi'],['🍝','Massas'],['🍦','Sorvete'],['🍕','Pizza'],['🍻','Cerva']],
   // TROCAS FUTURAS DE ATIVIDADES / LUGARES: [emoji, nome].
   atividades: [['🍽️','Restaurante'],['🚶','Caminhada'],['🎬','Cinema'],['🍻','Happy our'],['🎡','Parque'],['🕯️','Jantar caseiro'],],
-  provocacoes: ['Tem certeza, gatinha? 🥺','Pensa com carinho, meu bem…','-  com  -  é  +','Aparentemente você está apertando no lugar errado 😂','Arroganthi 😂''Vai, linda… o SIM está te esperando ♥','Tenho o dia inteiro pra esperar', 'Vai negar comida pro down? 🥺' ]
+  provocacoes: ['Tem certeza, gatinha? 🥺','Pensa com carinho, meu bem…','-  com  -  é  +','Aparentemente você está apertando no lugar errado 😂','Arroganthi 😂','Vai, linda… o SIM está te esperando ♥','Tenho o dia inteiro pra esperar', 'Vai negar comida pro down? 🥺' ]
 };
 // Estado apenas em memória: atualizar a página reinicia o convite.
 const state = { step: 0, date: '', time: '18:00', food: '', activity: '', attempts: 0 };
+const scene = document.querySelector('.scene');
 const content = document.querySelector('#content');
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const localDate = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -21,6 +22,7 @@ const back = () => '<button class="back" data-back>← Voltar um pouquinho</butt
 const next = (label='Próximo',disabled=false) => `<button class="button wide" data-next ${disabled?'disabled':''}>${label} <span aria-hidden="true">→</span></button>`;
 function validFuture() { return state.date && state.time && new Date(`${state.date}T${state.time}:00`).getTime() > Date.now(); }
 function render(focus=true) {
+  scene.dataset.step = String(state.step + 1);
   document.querySelector('body > #no')?.remove();
   document.querySelector('#counter').textContent = `0${state.step+1} / 06`;
   document.querySelector('#progress').innerHTML = Array.from({length:6},(_,i)=>`<span class="dot ${i===state.step?'active':''}" ${i===state.step?'aria-current="step"':''} aria-label="Etapa ${i+1}"></span>`).join('');
